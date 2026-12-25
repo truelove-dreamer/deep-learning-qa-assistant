@@ -1,5 +1,7 @@
 # 深度学习知识问答助手
 
+> GitHub 仓库：<https://github.com/truelove-dreamer/deep-learning-qa-assistant>
+
 基于 **RAG（检索增强生成）+ ReAct Agent** 的《深度学习》课程学习助手：把课程知识整理成可检索的知识库，通过大模型回答深度学习概念、原理、模型结构、公式与学习路线问题，并标注参考来源。
 
 > 课程作业方向：AI Agent 与智能体 —— 知识库问答 / 智能学习助手
