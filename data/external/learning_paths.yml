@@ -1,0 +1,161 @@
+# 深度学习学习路线数据（供 get_learning_path 工具读取）
+topics:
+  "深度学习入门":
+    aliases: ["入门", "零基础", "基础", "深度学习基础", "机器学习基础", "怎么学"]
+    goal: "建立数学、编程与机器学习基础，能独立完成一个最小深度学习项目。"
+    prerequisites: "高中数学（函数、向量）；基础 Python；了解什么是训练集和测试集。"
+    stages:
+      - name: "阶段一：数学与编程准备（1～2 周）"
+        content: "线性代数（矩阵乘法、特征值）、微积分（偏导、链式法则）、概率（期望、条件概率、高斯分布）；Python 语法、NumPy、Matplotlib；安装 PyTorch 并验证 GPU 是否可用。"
+        resources: "《动手学深度学习》第 1～3 章；NumPy 官方教程；PyTorch 官方 60 分钟入门。"
+      - name: "阶段二：机器学习基础（1～2 周）"
+        content: "线性回归、逻辑回归、Softmax 回归、交叉熵、梯度下降、过拟合与正则化、训练/验证/测试集划分、常用评价指标。"
+        resources: "吴恩达机器学习课程；《统计学习方法》基础章节。"
+      - name: "阶段三：神经网络与训练（2～3 周）"
+        content: "MLP、激活函数、反向传播、优化器（SGD/Adam/AdamW）、初始化、BatchNorm/LayerNorm、Dropout、学习率调度；用 PyTorch 手写训练循环完成 MNIST 分类。"
+        resources: "《动手学深度学习》多层感知机章节；PyTorch 官方教程。"
+      - name: "阶段四：小项目闭环（1～2 周）"
+        content: "完整做一次：数据加载→模型→损失→优化器→训练与验证→保存/加载→画出损失与准确率曲线；写一份实验报告，分析过拟合/欠拟合。"
+        resources: "Kaggle 入门竞赛（如 Titanic、Digit Recognizer）；GitHub 上模仿一个简洁的 PyTorch 项目结构。"
+    pitfalls: "只看视频不写代码；不理解反向传播就调包；在测试集上调参；忽略数据预处理与随机种子。"
+    next_topics: ["CNN", "RNN与序列模型", "Transformer"]
+
+  "CNN":
+    aliases: ["卷积神经网络", "卷积", "卷积网络", "图像识别", "计算机视觉", "视觉"]
+    goal: "理解卷积、池化、感受野与经典网络，能完成图像分类/检测/分割的基础实验。"
+    prerequisites: "深度学习入门（MLP、反向传播、优化器）；PyTorch 基础。"
+    stages:
+      - name: "阶段一：卷积基础"
+        content: "卷积核、步幅、填充、通道、参数数量、输出尺寸公式、感受野；池化；1×1 卷积、深度可分离卷积、空洞卷积。"
+        resources: "《动手学深度学习》卷积章节；CS231n 卷积笔记。"
+      - name: "阶段二：经典网络与训练"
+        content: "LeNet、AlexNet、VGG、Inception、ResNet（残差、瓶颈）、DenseNet；BatchNorm、数据增强、迁移学习。"
+        resources: "ResNet 论文；torchvision 预训练模型；CIFAR-10 分类实验。"
+      - name: "阶段三：检测与分割"
+        content: "目标检测：两阶段（Faster R-CNN）与单阶段（YOLO/SSD）；IoU、NMS、Anchor、mAP；分割：FCN、U-Net、Mask R-CNN、mIoU/Dice。"
+        resources: "YOLO 系列论文与官方仓库；U-Net 论文；Detectron2/MMDetection 文档。"
+      - name: "阶段四：Vision Transformer 与对比"
+        content: "ViT 的 patch embedding、位置编码、[CLS] token；Swin、ConvNeXt；CNN 与 ViT 的归纳偏置与数据效率对比。"
+        resources: "ViT 论文；timm 库；在相同数据集上对比 ResNet 与 ViT。"
+    pitfalls: "只会调用 API 不理解卷积尺寸与感受野；忽略数据增强与归一化；检测任务忽视 NMS/评价指标；小数据上盲目用 ViT。"
+    next_topics: ["Transformer", "生成模型", "模型评估与部署"]
+
+  "RNN与序列模型":
+    aliases: ["RNN", "LSTM", "GRU", "循环神经网络", "序列模型", "Seq2Seq", "序列建模"]
+    goal: "掌握序列建模、门控循环网络与编码器-解码器，理解注意力的由来。"
+    prerequisites: "深度学习入门；了解向量与矩阵运算。"
+    stages:
+      - name: "阶段一：RNN 基础"
+        content: "隐藏状态、时间步展开、BPTT、按任务组织（多对一/一对多/多对多）、梯度消失与爆炸、梯度裁剪。"
+        resources: "《动手学深度学习》循环神经网络章节；Colah 的 LSTM 可视化博客。"
+      - name: "阶段二：LSTM 与 GRU"
+        content: "输入门/遗忘门/输出门、细胞状态；GRU 的更新门/重置门；双向 RNN、堆叠 RNN、LayerNorm。"
+        resources: "LSTM 原始论文；用 PyTorch nn.LSTM/nn.GRU 完成文本分类。"
+      - name: "阶段三：Seq2Seq 与注意力"
+        content: "编码器-解码器、Teacher Forcing、曝光偏差、束搜索、注意力机制的计算过程与作用。"
+        resources: "Seq2Seq 论文；Bahdanau Attention 论文；小型机器翻译实验。"
+      - name: "阶段四：向 Transformer 过渡"
+        content: "理解 RNN 的串行瓶颈与长依赖问题；对比注意力如何取代循环；用 Transformer 实现同一序列任务。"
+        resources: "《Attention Is All You Need》前几节；PyTorch Transformer 教程。"
+    pitfalls: "混淆 BPTT 与普通反向传播；把 LSTM 当作万能长上下文方案；忽视梯度裁剪；Teacher Forcing 训练/推理不一致。"
+    next_topics: ["Transformer", "生成模型"]
+
+  "Transformer":
+    aliases: ["注意力机制", "自注意力", "大模型基础", "大语言模型", "LLM", "GPT", "BERT"]
+    goal: "理解自注意力、多头、位置编码与 Transformer 结构，能读懂并修改大模型相关代码。"
+    prerequisites: "深度学习入门；线性代数（矩阵乘法）；PyTorch 基础；了解 RNN 的局限。"
+    stages:
+      - name: "阶段一：自注意力"
+        content: "Q/K/V、缩放点积注意力、softmax 权重、多头注意力、掩码（padding/causal）、复杂度 O(n²)。"
+        resources: "《Attention Is All You Need》；The Annotated Transformer；手写实现 scaled dot-product attention。"
+      - name: "阶段二：完整结构"
+        content: "位置编码（正余弦/可学习/RoPE/ALiBi）、FFN、残差、LayerNorm/RMSNorm、编码器与解码器、交叉注意力。"
+        resources: "Transformer 论文；BERT/GPT 论文；PyTorch nn.Transformer。"
+      - name: "阶段三：预训练与微调"
+        content: "Tokenizer（BPE/WordPiece/SentencePiece）、预训练目标（MLM/下一 token）、SFT、LoRA/QLoRA、量化、KV Cache、MoE。"
+        resources: "Hugging Face Transformers 课程；PEFT 文档；微调一个小模型（如 Qwen 小尺寸）。"
+      - name: "阶段四：应用与扩展"
+        content: "大模型推理、上下文窗口、长上下文优化、幻觉、RAG 与 Agent 基础；学会调用兼容 OpenAI 的模型 API。"
+        resources: "LangChain 官方文档；模型服务商 API 文档；本项目代码。"
+    pitfalls: "只背公式不理解 Q/K/V 含义；混淆 BERT 与 GPT；忽视位置编码与掩码；直接把模型名写死导致下线后无法运行。"
+    next_topics: ["生成模型", "RAG与Agent", "模型评估与部署"]
+
+  "生成模型":
+    aliases: ["GAN", "VAE", "扩散模型", "Diffusion", "文生图", "自编码器", "生成式"]
+    goal: "理解生成建模目标，掌握 VAE/GAN/扩散模型的基本原理与区别。"
+    prerequisites: "深度学习入门；概率论（条件概率、高斯分布、期望）；PyTorch 基础。"
+    stages:
+      - name: "阶段一：生成建模与自编码器"
+        content: "生成模型目标、显式/隐式密度、自编码器、瓶颈表示、重构损失、去噪自编码器。"
+        resources: "《动手学深度学习》自编码器章节；CS231n 生成模型笔记。"
+      - name: "阶段二：VAE"
+        content: "变分下界 ELBO、后验近似、KL 正则、重参数化技巧、后验坍缩、β-VAE。"
+        resources: "VAE 原始论文；PyTorch 实现一个 VAE 并生成 MNIST 样本。"
+      - name: "阶段三：GAN"
+        content: "生成器/判别器、极小极大目标、最优判别器、模式崩溃、训练技巧、WGAN、Conditional GAN、StyleGAN。"
+        resources: "GAN 原始论文；DCGAN 指南；PyTorch 官方 DCGAN 教程。"
+      - name: "阶段四：扩散模型"
+        content: "前向加噪与闭式分布、反向去噪、DDPM 损失、噪声调度、UNet、CFG、DDIM、Latent Diffusion/Stable Diffusion。"
+        resources: "DDPM 论文；Lilian Weng 扩散模型博客；diffusers 库；小规模图像扩散实验。"
+    pitfalls: "把生成模型当成分类模型；不理解 ELBO 与重参数化；GAN 训练只调一方；忽视评价（FID/多样性/人工评测）。"
+    next_topics: ["Transformer", "模型评估与部署"]
+
+  "强化学习与对齐":
+    aliases: ["强化学习", "RL", "RLHF", "DPO", "PPO", "对齐全"]
+    goal: "掌握强化学习基础与大模型对齐流程，理解 RLHF/DPO 的原理与局限。"
+    prerequisites: "深度学习入门；概率论基础；了解语言模型预训练与微调。"
+    stages:
+      - name: "阶段一：MDP 与值函数"
+        content: "状态、动作、奖励、策略、回报、折扣；V/Q 函数、贝尔曼方程、动态规划、Q-learning、SARSA、DQN。"
+        resources: "Sutton & Barto《强化学习导论》第 1～6 章；DQN 论文。"
+      - name: "阶段二：策略梯度"
+        content: "策略梯度定理、REINFORCE、基线、优势函数、Actor-Critic、A2C/A3C、PPO 裁剪目标、熵正则。"
+        resources: "PPO 论文；OpenAI Spinning Up；用一个简单环境实现 REINFORCE/PPO。"
+      - name: "阶段三：大模型对齐"
+        content: "SFT、奖励模型（Bradley-Terry）、RLHF 三阶段、KL 约束、奖励 hacking；DPO、RLAIF、GRPO、Best-of-N。"
+        resources: "InstructGPT 论文；DPO 论文；TRL/PEFT 文档。"
+      - name: "阶段四：局限与思考"
+        content: "谄媚、过度优化、安全拒答、评估困难；对齐与事实性/幻觉的关系；RAG 与工具调用的补充作用。"
+        resources: "Constitutional AI 论文；对齐相关综述。"
+    pitfalls: "只记公式不理解采样与奖励；忽视 KL 约束；把 RLHF 当成根治幻觉的方法；混淆 DPO 与监督微调。"
+    next_topics: ["RAG与Agent", "模型评估与部署"]
+
+  "RAG与Agent":
+    aliases: ["RAG", "检索增强", "检索增强生成", "智能体", "Agent", "知识库问答", "工具调用"]
+    goal: "能够独立搭建基于 RAG 的知识问答系统与可调用工具的 Agent，并进行评估与部署。"
+    prerequisites: "Python；了解 Transformer/Embedding；会调用大模型 API；了解基本 Web/API 概念。"
+    stages:
+      - name: "阶段一：RAG 基础"
+        content: "文档加载、切分策略、Embedding、余弦相似度、向量库（Chroma/FAISS）、Top-k 检索、提示词拼接、来源标注。"
+        resources: "LangChain 文档；Chroma 文档；本项目 vector_store.py / rag_service.py。"
+      - name: "阶段二：检索优化"
+        content: "混合检索（BM25+向量）、查询改写、MMR、重排（cross-encoder）、元数据过滤、阈值、增量更新与去重。"
+        resources: "LlamaIndex/LangChain 检索文档；RAGAS 文档。"
+      - name: "阶段三：Agent 与工具调用"
+        content: "ReAct 循环、Function Calling、规划、记忆、工具设计、LangGraph 状态编排、MCP、安全与权限。"
+        resources: "LangChain Agents 文档；LangGraph 官方教程；本项目 react_agent.py。"
+      - name: "阶段四：评估与部署"
+        content: "检索指标（Recall@k/MRR/NDCG）、生成忠实度、人工评测；Streamlit/Docker 部署；密钥管理、限流与监控。"
+        resources: "RAGAS；Streamlit 文档；本项目 README 的部署章节。"
+    pitfalls: "只做向量检索不做评估；切分过大/过小；把检索内容与系统指令混在一起；忽略模型下线与密钥管理。"
+    next_topics: ["模型评估与部署", "强化学习与对齐"]
+
+  "模型评估与部署":
+    aliases: ["评估", "调参", "部署", "量化", "蒸馏", "剪枝", "推理优化"]
+    goal: "掌握模型评估、调参与部署优化方法，能让模型在真实环境中稳定运行。"
+    prerequisites: "深度学习基础；会训练一个小模型；了解 Linux/命令行基础。"
+    stages:
+      - name: "阶段一：评估指标与实验设计"
+        content: "分类/回归/检测/分割/生成/检索指标；训练/验证/测试划分；交叉验证；消融实验；随机种子与复现。"
+        resources: "scikit-learn 指标文档；论文中的实验章节。"
+      - name: "阶段二：训练调优"
+        content: "学习率与调度、批大小、梯度累积、混合精度、梯度裁剪、正则化、早停、显存估算、分布式训练基础。"
+        resources: "PyTorch 性能与显存文档；混合精度/FSDP 官方教程。"
+      - name: "阶段三：推理优化"
+        content: "量化（INT8/INT4、GPTQ/AWQ/GGUF）、剪枝、蒸馏、ONNX/TensorRT、vLLM、KV Cache、批处理、延迟/吞吐权衡。"
+        resources: "Hugging Face Optimum；vLLM 文档；ONNX Runtime 文档。"
+      - name: "阶段四：部署与运维"
+        content: "Docker、环境变量/Secrets、API 服务、限流与超时、日志监控、模型版本管理、回滚方案。"
+        resources: "Docker 入门；FastAPI/Streamlit 部署指南；本项目 Dockerfile 与部署文档。"
+    pitfalls: "只看训练集/测试集指标；忽略数据泄漏；不记录实验配置；部署时把密钥写进代码；不测量实际延迟。"
+    next_topics: ["RAG与Agent", "Transformer"]

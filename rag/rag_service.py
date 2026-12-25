@@ -1,54 +1,68 @@
-"""
-总结服务类，用户提问，搜索参考资料，将提问和参考资料提交给模型，让模型总结回复
-"""
-from langchain_core.documents import Document
+"""RAG 总结服务：检索知识库资料并交给模型总结回答。"""
+
+import os
+
 from langchain_core.output_parsers import StrOutputParser
-from rag.vector_store import VectorStoreService
-from utils.prompt_loader import load_rag_prompts
 from langchain_core.prompts import PromptTemplate
-from model.factory import chat_model
 
-"""
-def print_prompts(prompt):
-    print("-"*20)
-    print(prompt.to_string())
-    print("-"*20)
-    return prompt
-"""
+from model.factory import get_chat_model
+from rag.vector_store import VectorStoreService
+from utils.config_handler import chroma_conf
+from utils.prompt_loader import load_rag_prompts
 
-class RAGSummarizerService(object):
+
+def _source_name(doc) -> str:
+    source = str((doc.metadata or {}).get("source", "")).replace("\\", "/")
+    name = os.path.basename(source) if source else "知识库文档"
+    page = (doc.metadata or {}).get("page")
+    if page is not None:
+        try:
+            name = f"{name} 第{int(page) + 1}页"
+        except Exception:
+            pass
+    return name
+
+
+class RAGSummarizerService:
     def __init__(self):
         self.vector_store = VectorStoreService()
-        self.retriever = self.vector_store.get_retriever()
         self.prompt_text = load_rag_prompts()
         self.prompt_template = PromptTemplate.from_template(self.prompt_text)
-        self.model = chat_model
-        self.chain = self._init_chain()
+        self.model = get_chat_model()
+        self.chain = self.prompt_template | self.model | StrOutputParser()
 
-    def _init_chain(self):
-        chain = self.prompt_template | self.model | StrOutputParser()
-        return chain
-    #query--用户查询
-    def retriever_docs(self,query: str) -> list[Document]:
-        return self.retriever.invoke(query)
+    def retrieve(self, query: str, k: int | None = None):
+        """返回过滤后的 [(文档, 相关性分数)]。"""
+        results = self.vector_store.similarity_search_with_rel_scores(query, k=k)
+        threshold = float(chroma_conf.get("score_threshold", 0.0) or 0.0)
+        return [(doc, score) for doc, score in results if score >= threshold]
 
-    def rag_summarize(self,query: str) -> list[Document]:
+    def retriever_docs(self, query: str):
+        return [doc for doc, _score in self.retrieve(query)]
 
-        context_docs = self.retriever_docs(query)
+    def rag_summarize(self, query: str) -> str:
+        pairs = self.retrieve(query)
+        if not pairs:
+            return f"知识库中未检索到与「{query}」直接相关的资料，请尝试换一种问法或更具体的关键词。"
 
-        context = ""
-        counter = 0
-        for doc in context_docs:
-            counter += 1
-            context += f"【参考资料{counter}】：参考资料：{doc.page_content} | 参考元数据：{doc.metadata}\n"
+        context_parts = []
+        sources: list[str] = []
+        for i, (doc, _score) in enumerate(pairs, 1):
+            source = _source_name(doc)
+            if source not in sources:
+                sources.append(source)
+            context_parts.append(
+                f"【参考资料{i}】（来源：{source}）\n{doc.page_content}"
+            )
+        context = "\n\n".join(context_parts)
 
-        return self.chain.invoke(
-            {
-                "input": query,
-                "context": context,
-            }
-        )
+        answer = self.chain.invoke({"input": query, "context": context})
+        answer = (answer or "").strip()
+        if sources:
+            answer += "\n\n【参考来源】" + "、".join(sources)
+        return answer
+
 
 if __name__ == "__main__":
     rag = RAGSummarizerService()
-    print(rag.rag_summarize("小户型适合哪些扫地机器人"))
+    print(rag.rag_summarize("Transformer 的自注意力机制是什么"))

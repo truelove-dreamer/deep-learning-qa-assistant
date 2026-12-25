@@ -1,2 +1,14 @@
-chat_model_name: qwen3-max
+# ===== 模型配置（2026-12 实测，可按需修改）=====
+# 对话模型服务商：dashscope（阿里云百炼）或 openai_compatible（任意 OpenAI 兼容接口）
+llm_provider: dashscope
+
+# 对话模型：qwen3-max 已下线；当前百炼上 GLM-5.3 可直接调用并支持工具调用
+# 其他可选：qwen3.7-plus、qwen3.7-flash、qwen3.5-plus（是否可用取决于账号额度/地域）
+chat_model_name: glm-5.3
+
+# 向量模型服务商：dashscope 或 openai_compatible
+embedding_provider: dashscope
+
+# 向量模型：text-embedding-v4（实测当前账号可正常调用，1024 维）
+# 注：新版 qwen3.7-text-embedding 在当前账号返回 400 Arrearage（需付费/开通相应额度），故未作为默认
 embedding_model_name: text-embedding-v4

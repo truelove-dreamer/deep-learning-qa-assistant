@@ -1,1 +1,5 @@
-external_data_path: data/external/records.csv
+# 学习路线工具的数据文件
+learning_paths_path: data/external/learning_paths.yml
+
+# 传给模型的历史消息条数上限（1 条 user + 1 条 assistant 记为 2 条）
+max_history_messages: 12

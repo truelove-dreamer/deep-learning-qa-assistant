@@ -1,0 +1,14 @@
+.venv
+venv
+__pycache__
+*.pyc
+.idea
+.git
+logs
+chroma
+md5.text
+.env
+.streamlit/secrets.toml
+*.log
+coverage
+.pytest_cache
